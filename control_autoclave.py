@@ -43,4 +43,3 @@ def simular_autoclave(
 
 if __name__ == "__main__":
     simular_autoclave()
-    
