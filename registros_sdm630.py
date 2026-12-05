@@ -1,5 +1,7 @@
 """Mapa de registros del analizador Eastron SDM630."""
 
+MAX_BUSQUEDAS = 3
+
 REGISTROS_SDM630 = {
     "0x00": {
         "variable": "voltaje_l1",
@@ -33,7 +35,6 @@ REGISTROS_SDM630 = {
         "alarm_lower_threshold": 59.5,
     },
 }
-MAX_BUSQUEDAS = 3
 
 
 def buscar_registro(consulta):
@@ -61,8 +62,14 @@ def mostrar_registro(direccion, registro):
     print("Formato:", registro.get("data_format", "No definido"))
     print("Unidad:", registro.get("unit", "No definida"))
     print("Registro Modbus:", registro.get("register_number", "No definido"))
-    print("Cantidad de registros:", registro.get("register_count", "No definida"))
-    print("Código de función:", registro.get("function_code", "No definido"))
+    print(
+        "Cantidad de registros:",
+        registro.get("register_count", "No definida"),
+    )
+    print(
+        "Código de función:",
+        registro.get("function_code", "No definido"),
+    )
     print("Umbral superior:", registro.get("alarm_threshold", "No definido"))
 
     umbral_inferior = registro.get("alarm_lower_threshold")
