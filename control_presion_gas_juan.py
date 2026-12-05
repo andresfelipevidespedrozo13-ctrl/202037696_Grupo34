@@ -1,4 +1,4 @@
-"""Simulación de lógica de control para dosificación de presión en gas natural."""
+"""Control de dosificación de presión en una red de gas natural."""
 
 PRESION_INICIAL_BAR = 1.0
 UMBRAL_RUPTURA_BAR = 6.0
@@ -10,7 +10,7 @@ PURGA_EMERGENCIA = 0.8
 MAX_LECTURAS = 10
 
 
-def simular_control_presion(presion_inicial: float = PRESION_INICIAL_BAR) -> None:
+def simular_control_presion(presion_inicial=PRESION_INICIAL_BAR):
     """Ejecuta el lazo de control de presión con límite de seguridad."""
     presion = presion_inicial
     for _ in range(MAX_LECTURAS):
